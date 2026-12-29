@@ -1,7 +1,7 @@
 {
   "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
   "name": "jbcode.previews",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "Component Previews",
   "description": "Interactive previews of components you're building, rendered right in the conversation, one per revision.",
   "requires": ["pi.harness", "pi.things", "pi.transcript", "pi.html-widgets"]

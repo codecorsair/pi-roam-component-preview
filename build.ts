@@ -1,3 +1,4 @@
+import { parentPath } from "@earendil-works/pi-roam/v1";
 import type { ExecutionEnv } from "@earendil-works/pi-roam/v1/worker";
 import { BUILD_SCRIPT } from "./build-script.ts";
 import type { Parameters } from "./contract.ts";
@@ -29,7 +30,7 @@ export async function document(env: ExecutionEnv | undefined, args: Parameters, 
     let log = "";
     const config = JSON.stringify({ entry: path, props: args.props, styles: args.styles, out });
     const run = take(await env.exec(["node", "--input-type=module", "-e", BUILD_SCRIPT, "--", config], {
-      cwd: path.slice(0, path.lastIndexOf("/")) || "/",
+      cwd: parentPath(path)!,
       timeout: BUILD_SECONDS,
       onOutput: (text) => { log = (log + text).slice(-LOG_TAIL); },
     }, context), "Running the build");

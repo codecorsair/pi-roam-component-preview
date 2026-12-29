@@ -2,11 +2,13 @@
 
 Review an interactive component right where you’re discussing it. The agent’s `preview_component` tool bundles a component and posts it inline in the conversation. Each revision gets its own card, pinned to that version, so you can revisit a previous design without rebuilding it.
 
-![An interactive trail card with a Save trail button inside a Roam preview card, with Full, Tablet, and Phone controls](https://cdn.jsdelivr.net/npm/@jbcode/pi-roam-component-preview@0.1.0/media/component-preview.png)
+![An interactive trail card with a Save trail button inside a Roam preview card, with Full, Tablet, and Phone controls](https://cdn.jsdelivr.net/npm/@jbcode/pi-roam-component-preview@0.1.1/media/component-preview.png)
 
 ## Install
 
 Requires Pi Roam 1.10 or later in the 1.x series and Roam’s built-in HTML Widgets plugin. On the Roam host:
+
+Tested with Pi Roam hosts on Linux, macOS (Apple silicon) and Windows. Pi Roam’s own Windows support is still in progress. Building a component needs Node.js on the session’s machine.
 
 ```sh
 pi-roam plugin install npm:@jbcode/pi-roam-component-preview

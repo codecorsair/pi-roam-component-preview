@@ -1,6 +1,6 @@
 {
   "name": "@jbcode/pi-roam-component-preview",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pi Roam plugin: interactive previews of components inline in the conversation, one per revision.",
   "type": "module",
   "license": "MIT",

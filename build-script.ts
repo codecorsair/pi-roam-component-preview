@@ -130,7 +130,7 @@ const built = await vite.build({
     write: false,
     assetsInlineLimit: 100_000_000,
     cssCodeSplit: false,
-    lib: { entry: virtual, formats: ["iife"], name: "ComponentPreview" },
+    lib: { entry: virtual, formats: ["iife"], name: "ComponentPreview", cssFileName: "preview" },
   },
 });
 const output = (Array.isArray(built) ? built : [built]).flatMap((one) => one.output);
