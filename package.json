@@ -1,0 +1,38 @@
+{
+  "name": "@jbcode/pi-roam-component-preview",
+  "version": "0.1.0",
+  "description": "Pi Roam plugin: interactive previews of components inline in the conversation, one per revision.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "pi-roam-plugin"
+  ],
+  "files": [
+    "plugin.json",
+    "plugin.ts",
+    "contract.ts",
+    "messages.ts",
+    "build.ts",
+    "build-script.ts",
+    "worker.ts",
+    "web.tsx",
+    "web.module.css",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./contract": "./contract.ts"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-roam": "^1.10.0"
+  },
+  "publishConfig": {
+    "registry": "https://git.jb.codes/api/packages/jb/npm/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@git.jb.codes:7722/jb/harness-tools.git",
+    "directory": "roam-plugins/component-preview"
+  }
+}
