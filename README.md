@@ -1,34 +1,47 @@
-# Component Previews
+# Component Previews for Pi Roam
 
-While designing or refining a component, the agent can render it directly in the conversation with `preview_component`. The card is interactive, and every revision is a new card pinned to its own version, so you can compare them by scrolling. Each card has Full / Tablet / Phone widths, a vertical resize handle, and arrows that step through versions.
+Review an interactive component right where you’re discussing it. The agent’s `preview_component` tool bundles a component and posts it inline in the conversation. Each revision gets its own card, pinned to that version, so you can revisit a previous design without rebuilding it.
 
-Ask for example: “Preview `src/lib/components/ItemCard.svelte` with sample data, and keep previewing as we change it.”
+![An interactive trail card with a Save trail button inside a Roam preview card, with Full, Tablet, and Phone controls](https://cdn.jsdelivr.net/npm/@jbcode/pi-roam-component-preview@0.1.0/media/component-preview.png)
 
-## What the agent can render
+## Install
 
-- A `.svelte` component, or a `.tsx`/`.jsx` file with a default export, mounted with `props`.
-- A `.ts`/`.js` harness that mounts into `#root` itself (several states side by side, mocked data).
-- An `.html` file or an inline `html` document.
-
-Components are bundled on the session's machine by the project's own Vite, with its Svelte, React or Preact and Tailwind plugins. `src/app.css` (or `src/index.css`, `src/global.css`) is included unless `styles` names other files. `$lib` (Svelte) and `@` → `src` aliases work, and SvelteKit's `$app/*` modules are stand-ins. A project needing something else can add `preview.vite.config.ts` beside its `package.json`; it then replaces all of the defaults above, including the stand-ins and aliases.
-
-## Limits
-
-The frame is sandboxed: no dev server, backend, `static/` files or persistent web storage (storage is in memory). Components that need data should get it from props or a harness. A preview is a snapshot, not hot reload. The document may be at most 2 MiB.
-
-Previews are stored as HTML widgets (`pi.html-widgets`) in the session, which keeps every version, reports the frame's runtime errors to the agent, and lets the agent inspect an open frame.
-
-## Setup
-
-With the `@jbcode` registry and token configured for npm ([setup](../../docs/npm-packages.md#registry-configuration)): `pi-roam plugin install npm:@jbcode/pi-roam-component-preview@0.1.0`. For development, install the folder instead: `pi-roam plugin install "$(pwd)/roam-plugins/component-preview"` from the repository root. The companion skill is `skills/develop/component-preview`.
-
-## Development
-
-With the Pi Roam SDK resolvable:
+Requires Pi Roam 1.10 or later in the 1.x series and Roam’s built-in HTML Widgets plugin. On the Roam host:
 
 ```sh
-PI_ROAM_BROWSER_TESTS=1 CHROMIUM_BIN=/path/to/chromium \
-  node --import @earendil-works/pi-roam/v1/testing/register --test test/roam.test.ts
+pi-roam plugin install npm:@jbcode/pi-roam-component-preview
 ```
 
-`PREVIEW_ENTRY=/abs/path/Component.svelte` exercises the real build, and `PREVIEW_SHOT=/tmp/preview.png` saves a screenshot.
+You can also paste `npm:@jbcode/pi-roam-component-preview` into **Add plugin** on Roam’s Plugins page.
+
+### Quick install with your agent
+
+Paste into a Roam chat:
+
+> Install `npm:@jbcode/pi-roam-component-preview` on this Pi from the public npm registry and verify that `jbcode.previews` is loaded. Report any permission, dependency, or restart requirement.
+
+For agents: use `pi__control__plugins__install` with `source: "npm:@jbcode/pi-roam-component-preview"` if available. Otherwise, on the target Pi’s host, run `pi-roam plugin install npm:@jbcode/pi-roam-component-preview --yes` after the user explicitly requests installation. Check the result with `pi__control__plugins__list` or `pi-roam plugin list --json`. If the install is blocked, report what needs attention rather than changing the Pi’s settings.
+
+## Try it
+
+> Preview `src/lib/TrailCard.svelte` with an easy hike and a long trail name. After we adjust the layout, post a new revision so I can compare them.
+
+Choose **Full**, **Tablet**, or **Phone** to check responsive layouts. Drag the bottom handle to change the visible height, or use the revision arrows to jump between cards. Buttons and other in-frame interactions work; the preview is a snapshot, not a live dev server.
+
+## What you can render
+
+| Input | How it runs |
+| --- | --- |
+| `.svelte`, `.tsx`, or `.jsx` | A component with a default export, mounted with `props`. |
+| `.ts` or `.js` | A harness that mounts itself into `#root`; useful for fixtures, mocks, and side-by-side states. |
+| `.html` or inline HTML | A standalone document, useful for small demos that don’t need a project build. |
+
+For source components, install the project’s dependencies on the session’s machine. The plugin uses that project’s Vite with its Svelte, React or Preact, and Tailwind plugins where applicable. It looks for `src/app.css`, `src/index.css`, or `src/global.css` unless the tool call specifies `styles`. Default aliases include `$lib` for Svelte and `@` for `src`; SvelteKit’s `$app/*` imports get stand-ins. If you need custom behavior, put `preview.vite.config.ts` at the project root. It **replaces** the defaults, including aliases and stand-ins.
+
+## Sandbox and troubleshooting
+
+The frame cannot use the project’s dev server or backend, does not serve the project’s `static/` directory, and has no persistent browser storage. Pass sample data through props or mount it in a harness. The bundled document is limited to 2 MiB. Runtime errors from the open frame are reported to the agent; if a preview fails, ask the agent to inspect the error and try again with a smaller fixture or mock.
+
+To disable: `pi-roam plugin off jbcode.previews`.
+
+MIT license.

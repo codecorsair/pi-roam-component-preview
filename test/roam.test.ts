@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   BACKGROUND_CONTEXT as ctx, type Ctx, idOf, type JsonObject, type PiRoamPrincipal, type SessionId, sessionOf, ThingsList, until, uuidv7, withTicks,
@@ -17,7 +18,10 @@ const html = `<!doctype html><button style="font-size:2rem">Buy now</button><scr
 pi.state.change((draft) => { draft.ran = true; });
 </script>`;
 // Set PREVIEW_ENTRY to a component file to exercise the build in a real project.
-const source: JsonObject = process.env.PREVIEW_ENTRY ? { entry: process.env.PREVIEW_ENTRY } : { html };
+const demo = Boolean(process.env.PREVIEW_SHOT && !process.env.PREVIEW_ENTRY);
+const source: JsonObject = process.env.PREVIEW_ENTRY ? { entry: process.env.PREVIEW_ENTRY } : {
+  html: demo ? readFileSync(new URL("./preview-demo.html", import.meta.url), "utf8") : html,
+};
 const doneText = "Here is the preview.";
 
 function entryText(entry?: EntryRecord) {
@@ -34,7 +38,7 @@ test("a preview renders inline in the transcript", { timeout: 180_000 }, async (
     const as = async <T,>(fn: (call: Ctx<PiRoamPrincipal>) => Promise<T>) => (await server.client(by, ctx)).root(fn, ctx);
     const pi = await server.host.root(async (call) => (await call.get(Things, {})).pi({}, call), ctx);
     const provider = await testModelProvider(server, {
-      workspace: pi, by, script: [callAnswer(TOOL, { name: "Buy button", height: 240, ...source }), doneText],
+      workspace: pi, by, script: [callAnswer(TOOL, { name: demo ? "Trail card" : "Buy button", height: demo ? 265 : 240, ...source }), doneText],
     }, ctx);
     const session: SessionId = await server.host.root(async (call) => sessionOf((await makeWorkspace(
       await call.get(Things, {}), SessionWorkspace, {
@@ -49,7 +53,7 @@ test("a preview renders inline in the transcript", { timeout: 180_000 }, async (
       return call.get(AgentConversation, { session, conversation: main! });
     };
     await as(async (call) => withTicks(await feed(call), "send")!.submit({
-      parts: ["Preview a buy button."], whenBusy: "steer", requestId: uuidv7(),
+      parts: [demo ? "Preview an interactive trail card with sample data." : "Preview a buy button."], whenBusy: "steer", requestId: uuidv7(),
     }, call));
     const current = await as(async (call) => {
       const read = withTicks(await feed(call), "read")!;

@@ -19,7 +19,8 @@
     "web.module.css",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE",
+    "media/component-preview.png"
   ],
   "exports": {
     "./contract": "./contract.ts"
@@ -28,11 +29,11 @@
     "@earendil-works/pi-roam": "^1.10.0"
   },
   "publishConfig": {
-    "registry": "https://git.jb.codes/api/packages/jb/npm/"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@git.jb.codes:7722/jb/harness-tools.git",
-    "directory": "roam-plugins/component-preview"
+    "url": "git+https://github.com/codecorsair/pi-roam-releases.git"
   }
 }
